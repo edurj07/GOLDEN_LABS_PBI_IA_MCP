@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "POWER BI - IA-MCP"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "572ff2af-db26-400d-ad6e-b77eb017b5e1"
+  }
+}

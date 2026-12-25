@@ -1,0 +1,116 @@
+table f_atendimento
+	lineageTag: 3ae959a0-df0e-4160-869b-1f5125acc9dd
+
+	column 'Data/Hora Atendimento'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 234db66b-51ae-453f-ae46-b0dbe9190841
+		summarizeBy: none
+		sourceColumn: Data/Hora Atendimento
+
+		variation Variação
+			isDefault
+			relationship: f33de35c-ab83-4dee-933f-5a37382a572d
+			defaultHierarchy: LocalDateTable_7132e4c7-4b98-4267-8cf0-521c1d4eda9f.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ID Atendimento'
+		dataType: string
+		lineageTag: 38361baa-a6a8-4691-b2cb-6b24e6636e1b
+		summarizeBy: none
+		sourceColumn: ID Atendimento
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ID Paciente'
+		dataType: string
+		lineageTag: d6adc08c-6f7f-4316-a5ab-891c830b8d37
+		summarizeBy: none
+		sourceColumn: ID Paciente
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ID Unidade'
+		dataType: int64
+		formatString: 0
+		lineageTag: 6dd7eb72-bcb2-4e3a-abc2-69ad76617206
+		summarizeBy: sum
+		sourceColumn: ID Unidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ID Recepcionista'
+		dataType: int64
+		formatString: 0
+		lineageTag: c6315917-b9b5-4b74-b81a-520ebae13c81
+		summarizeBy: sum
+		sourceColumn: ID Recepcionista
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ID Convênio'
+		dataType: int64
+		formatString: 0
+		lineageTag: db688309-4dac-4bac-a9e5-36e3e8f70d87
+		summarizeBy: sum
+		sourceColumn: ID Convênio
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ID Procedimento'
+		dataType: int64
+		formatString: 0
+		lineageTag: da9ad884-2ca2-4458-b822-f41ce9b166ea
+		summarizeBy: sum
+		sourceColumn: ID Procedimento
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtde Item'
+		dataType: int64
+		formatString: 0
+		lineageTag: c4abf3f1-6894-4e7c-bae0-cb5ccc812703
+		summarizeBy: sum
+		sourceColumn: Qtde Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column Valor
+		dataType: double
+		lineageTag: 7350385c-87e5-46f8-b46d-16c00eb2d59c
+		summarizeBy: sum
+		sourceColumn: Valor
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Data/Hora Liberação'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 18e5626c-0f2c-4e6f-bdfd-866b54a18b30
+		summarizeBy: none
+		sourceColumn: Data/Hora Liberação
+
+		variation Variação
+			isDefault
+			relationship: ae47b00a-b426-4c8c-af4d-3dc5143b5d5e
+			defaultHierarchy: LocalDateTable_caae5656-a1f2-460f-a81c-d399d4b8336b.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_atendimento = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("D:\backup\JORNADA DE DADOS\WORKSHOP_POWER-BI-IA-MCP\f_atendimento.csv"),[Delimiter=",", Columns=10, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"Data/Hora Atendimento", type datetime}, {"ID Atendimento", type text}, {"ID Paciente", type text}, {"ID Unidade", Int64.Type}, {"ID Recepcionista", Int64.Type}, {"ID Convênio", Int64.Type}, {"ID Procedimento", Int64.Type}, {"Qtde Item", Int64.Type}, {"Valor", type number}, {"Data/Hora Liberação", type datetime}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

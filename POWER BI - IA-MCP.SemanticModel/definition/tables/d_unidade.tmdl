@@ -1,0 +1,90 @@
+table d_unidade
+	lineageTag: a9cc7af2-7b19-4ade-bf65-4de933b8e06e
+
+	column 'ID Unidade'
+		dataType: int64
+		formatString: 0
+		lineageTag: db6a44c1-0d93-48b6-a99d-57b94c19dbda
+		summarizeBy: sum
+		sourceColumn: ID Unidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unidade
+		dataType: string
+		lineageTag: 17722bc2-bbd4-4937-bdc2-b9ba2a07ca6b
+		summarizeBy: none
+		sourceColumn: Unidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo
+		dataType: string
+		lineageTag: ff2b7cf7-1e5c-4d03-a9ee-b98be735a477
+		summarizeBy: none
+		sourceColumn: Tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Bairro
+		dataType: string
+		lineageTag: 524ac74d-d42f-49a8-85cc-953f282ddb6f
+		summarizeBy: none
+		sourceColumn: Bairro
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cidade
+		dataType: string
+		lineageTag: fa672993-5508-46f7-aedc-04810a5388c8
+		summarizeBy: none
+		sourceColumn: Cidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Zona
+		dataType: string
+		lineageTag: 9c8fb286-aa7c-4fb2-86a9-efea205394cb
+		summarizeBy: none
+		sourceColumn: Zona
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data de Inauguração'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 66f296ae-9f8d-4014-a3bf-f5aec21b4e5e
+		summarizeBy: none
+		sourceColumn: Data de Inauguração
+
+		variation Variação
+			isDefault
+			relationship: db0e99f6-9bb4-4d1a-9d7d-d8e4b81c2961
+			defaultHierarchy: LocalDateTable_53555160-9134-4f5c-b449-08e4fbf292b2.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Status
+		dataType: string
+		lineageTag: 3b56a2cb-fa26-4b03-b769-9854d2d991ed
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_unidade = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("D:\backup\JORNADA DE DADOS\WORKSHOP_POWER-BI-IA-MCP\d_unidade.csv"),[Delimiter=",", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"ID Unidade", Int64.Type}, {"Unidade", type text}, {"Tipo", type text}, {"Bairro", type text}, {"Cidade", type text}, {"Zona", type text}, {"Data de Inauguração", type date}, {"Status", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,50 @@
+relationship fa030081-c29b-4cb4-94c4-58e0ae900b74
+	joinOnDateBehavior: datePartOnly
+	fromColumn: d_convenio.'Início do Contrato'
+	toColumn: LocalDateTable_88d55f30-d800-4f6d-83f4-a95358c2c4d4.Date
+
+relationship c1b8dc0c-eb08-4a90-ad24-0456b02cdb83
+	joinOnDateBehavior: datePartOnly
+	fromColumn: d_convenio.'Fim do Contrato'
+	toColumn: LocalDateTable_8958f4bb-1fc3-471f-a2c0-242130d1edcf.Date
+
+relationship c792793d-3793-49d3-a242-d2fdd82ea783
+	joinOnDateBehavior: datePartOnly
+	fromColumn: d_paciente.'Data de Nascimento'
+	toColumn: LocalDateTable_368243e1-cd37-4294-951e-f1c387bb2960.Date
+
+relationship a9c3c204-9db1-4fc0-9409-e85a33cbec01
+	joinOnDateBehavior: datePartOnly
+	fromColumn: d_recepcionista.'Data de Admissão'
+	toColumn: LocalDateTable_7d638dac-266b-41c5-aee5-43d11d64cbe9.Date
+
+relationship 185f021e-8760-4eac-b135-fd87f2d75dcb
+	joinOnDateBehavior: datePartOnly
+	fromColumn: d_recepcionista.'Data de Desligamento'
+	toColumn: LocalDateTable_56fcb41d-4636-4529-be17-ebec6e6c4466.Date
+
+relationship db0e99f6-9bb4-4d1a-9d7d-d8e4b81c2961
+	joinOnDateBehavior: datePartOnly
+	fromColumn: d_unidade.'Data de Inauguração'
+	toColumn: LocalDateTable_53555160-9134-4f5c-b449-08e4fbf292b2.Date
+
+relationship f33de35c-ab83-4dee-933f-5a37382a572d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: f_atendimento.'Data/Hora Atendimento'
+	toColumn: LocalDateTable_7132e4c7-4b98-4267-8cf0-521c1d4eda9f.Date
+
+relationship ae47b00a-b426-4c8c-af4d-3dc5143b5d5e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: f_atendimento.'Data/Hora Liberação'
+	toColumn: LocalDateTable_caae5656-a1f2-460f-a81c-d399d4b8336b.Date
+
+relationship 6e005185-d270-4eaa-83fc-7aab68d1110c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: f_meta.Mês
+	toColumn: LocalDateTable_c374b260-6eb9-4d0f-9026-a06e2b7977d3.Date
+
+relationship 7e79602a-8c9a-4f34-81cc-20bacd74d988
+	joinOnDateBehavior: datePartOnly
+	fromColumn: feriados_rj.Data
+	toColumn: LocalDateTable_4ec2db2a-2232-44d7-888b-0b1ab55d0db9.Date
+

@@ -1,0 +1,60 @@
+table f_meta
+	lineageTag: a02eeb72-713b-4bfc-8f20-ace5a5ccd6df
+
+	column Mês
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ce1856ea-a100-48bf-8f52-a713df84156a
+		summarizeBy: none
+		sourceColumn: Mês
+
+		variation Variação
+			isDefault
+			relationship: 6e005185-d270-4eaa-83fc-7aab68d1110c
+			defaultHierarchy: LocalDateTable_c374b260-6eb9-4d0f-9026-a06e2b7977d3.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'ID Unidade'
+		dataType: int64
+		formatString: 0
+		lineageTag: 972bcc69-9725-4d83-9f4b-d595bf0a5e29
+		summarizeBy: sum
+		sourceColumn: ID Unidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Meta Faturamento'
+		dataType: int64
+		formatString: 0
+		lineageTag: 34781c56-1881-4f82-9996-46c061485720
+		summarizeBy: sum
+		sourceColumn: Meta Faturamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Meta Atendimentos'
+		dataType: int64
+		formatString: 0
+		lineageTag: 1d6ee98f-5830-4416-8f3e-82964c166e5b
+		summarizeBy: sum
+		sourceColumn: Meta Atendimentos
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_meta = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("D:\backup\JORNADA DE DADOS\WORKSHOP_POWER-BI-IA-MCP\f_meta.csv"),[Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"Mês", type date}, {"ID Unidade", Int64.Type}, {"Meta Faturamento", Int64.Type}, {"Meta Atendimentos", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
