@@ -53,13 +53,15 @@ table d_paciente
 		annotation SummarizationSetBy = Automatic
 
 	column 'Data de Cadastro'
-		dataType: int64
-		formatString: 0
+		dataType: dateTime
+		formatString: dd/mm/yyyy
 		lineageTag: a4dd951a-37df-44a3-8075-b8f0e5cbc656
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: Data de Cadastro
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	partition d_paciente = m
 		mode: import
@@ -67,9 +69,10 @@ table d_paciente
 				let
 				    Fonte = Csv.Document(File.Contents(PastaDados & "d_paciente.csv"),[Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
-				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"ID Paciente", type text}, {"Data de Nascimento", type date}, {"Sexo", type text}, {"Bairro", type text}, {"Cidade", type text}, {"UF", type text}, {"Data de Cadastro", Int64.Type}})
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"ID Paciente", type text}, {"Data de Nascimento", type date}, {"Sexo", type text}, {"Bairro", type text}, {"Cidade", type text}, {"UF", type text}, {"Data de Cadastro", type text}}),
+				    #"Data de Cadastro" = Table.TransformColumns(#"Tipo Alterado", {{"Data de Cadastro", each Date.FromText(_, [Format = "yyyyMMdd"]), type date}})
 				in
-				    #"Tipo Alterado"
+				    #"Data de Cadastro"
 
 	annotation PBI_NavigationStepName = Navegação
 
