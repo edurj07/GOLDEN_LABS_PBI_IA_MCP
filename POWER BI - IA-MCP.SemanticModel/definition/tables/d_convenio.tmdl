@@ -5,10 +5,10 @@ table d_convenio
 		dataType: int64
 		formatString: 0
 		lineageTag: ae569399-ea90-4430-9301-46d960b1d346
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: ID Convênio
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column Convênio
 		dataType: string
@@ -101,7 +101,7 @@ table d_convenio
 		mode: import
 		source =
 				let
-				    Fonte = Csv.Document(File.Contents("D:\backup\JORNADA DE DADOS\WORKSHOP_POWER-BI-IA-MCP\d_convenio.csv"),[Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    Fonte = Csv.Document(File.Contents(PastaDados & "d_convenio.csv"),[Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
 				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"ID Convênio", Int64.Type}, {"Convênio", type text}, {"Operadora", type text}, {"Modalidade ANS", type text}, {"Categoria do Plano", type text}, {"Abrangência", type text}, {"Prazo de Pagamento (dias)", Int64.Type}, {"Exige Autorização Prévia", type text}, {"Início do Contrato", type date}, {"Fim do Contrato", type date}, {"Status", type text}})
 				in

@@ -16,7 +16,7 @@ table f_atendimento
 		summarizeBy: none
 		sourceColumn: ID Atendimento
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column 'ID Paciente'
 		dataType: string
@@ -24,62 +24,61 @@ table f_atendimento
 		summarizeBy: none
 		sourceColumn: ID Paciente
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column 'ID Unidade'
 		dataType: int64
 		formatString: 0
 		lineageTag: 6dd7eb72-bcb2-4e3a-abc2-69ad76617206
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: ID Unidade
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column 'ID Recepcionista'
 		dataType: int64
 		formatString: 0
 		lineageTag: c6315917-b9b5-4b74-b81a-520ebae13c81
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: ID Recepcionista
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column 'ID Convênio'
 		dataType: int64
 		formatString: 0
 		lineageTag: db688309-4dac-4bac-a9e5-36e3e8f70d87
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: ID Convênio
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column 'ID Procedimento'
 		dataType: int64
 		formatString: 0
 		lineageTag: da9ad884-2ca2-4458-b822-f41ce9b166ea
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: ID Procedimento
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column 'Qtde Item'
 		dataType: int64
 		formatString: 0
 		lineageTag: c4abf3f1-6894-4e7c-bae0-cb5ccc812703
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: Qtde Item
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column Valor
-		dataType: double
+		dataType: decimal
+		formatString: \R$ #,0.00
 		lineageTag: 7350385c-87e5-46f8-b46d-16c00eb2d59c
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: Valor
 
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
+		annotation SummarizationSetBy = User
 
 	column 'Data/Hora Liberação'
 		dataType: dateTime
@@ -110,9 +109,9 @@ table f_atendimento
 		mode: import
 		source =
 				let
-				    Fonte = Csv.Document(File.Contents("D:\backup\JORNADA DE DADOS\WORKSHOP_POWER-BI-IA-MCP\f_atendimento.csv"),[Delimiter=",", Columns=10, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    Fonte = Csv.Document(File.Contents(PastaDados & "f_atendimento.csv"),[Delimiter=",", Columns=10, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
-				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"Data/Hora Atendimento", type datetime}, {"ID Atendimento", type text}, {"ID Paciente", type text}, {"ID Unidade", Int64.Type}, {"ID Recepcionista", Int64.Type}, {"ID Convênio", Int64.Type}, {"ID Procedimento", Int64.Type}, {"Qtde Item", Int64.Type}, {"Valor", type number}, {"Data/Hora Liberação", type datetime}}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"Data/Hora Atendimento", type datetime}, {"ID Atendimento", type text}, {"ID Paciente", type text}, {"ID Unidade", Int64.Type}, {"ID Recepcionista", Int64.Type}, {"ID Convênio", Int64.Type}, {"ID Procedimento", Int64.Type}, {"Qtde Item", Int64.Type}, {"Valor", Currency.Type}, {"Data/Hora Liberação", type datetime}}, "pt-BR"),
 				    #"Data Atendimento" = Table.AddColumn(#"Tipo Alterado", "Data Atendimento", each DateTime.Date([#"Data/Hora Atendimento"]), type date),
 				    #"Data Liberação" = Table.AddColumn(#"Data Atendimento", "Data Liberação", each if [#"Data/Hora Liberação"] = null then null else DateTime.Date([#"Data/Hora Liberação"]), type nullable date)
 				in

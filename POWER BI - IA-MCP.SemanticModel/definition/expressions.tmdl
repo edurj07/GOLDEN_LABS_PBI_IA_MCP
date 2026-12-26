@@ -1,6 +1,10 @@
+expression PastaDados = "D:\backup\WORKSHOP_POWER_BI_IA_MCP\02.Dataset\" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+
+	annotation PBI_ResultType = Text
+
 expression feriados_rj =
 		let
-		    Fonte = Csv.Document(File.Contents("D:\backup\JORNADA DE DADOS\WORKSHOP_POWER-BI-IA-MCP\feriados_rj.csv"), [Delimiter = ",", Columns = 3, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+		    Fonte = Csv.Document(File.Contents(PastaDados & "feriados_rj.csv"), [Delimiter = ",", Columns = 3, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
 		    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
 		    Tipos = Table.TransformColumnTypes(Cabecalhos, {{"Data", type date}, {"Feriado", type text}, {"Abrangência", type text}})
 		in

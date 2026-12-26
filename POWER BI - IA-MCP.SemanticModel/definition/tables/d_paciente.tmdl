@@ -7,7 +7,7 @@ table d_paciente
 		summarizeBy: none
 		sourceColumn: ID Paciente
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column 'Data de Nascimento'
 		dataType: dateTime
@@ -65,7 +65,7 @@ table d_paciente
 		mode: import
 		source =
 				let
-				    Fonte = Csv.Document(File.Contents("D:\backup\JORNADA DE DADOS\WORKSHOP_POWER-BI-IA-MCP\d_paciente.csv"),[Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    Fonte = Csv.Document(File.Contents(PastaDados & "d_paciente.csv"),[Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
 				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"ID Paciente", type text}, {"Data de Nascimento", type date}, {"Sexo", type text}, {"Bairro", type text}, {"Cidade", type text}, {"UF", type text}, {"Data de Cadastro", Int64.Type}})
 				in
