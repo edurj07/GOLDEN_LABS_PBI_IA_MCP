@@ -76,14 +76,13 @@ table d_procedimento
 		annotation SummarizationSetBy = Automatic
 
 	column 'Preço Particular (R$)'
-		dataType: double
+		dataType: decimal
+		formatString: \R$ #,0.00
 		lineageTag: 4a0535b2-f30a-49ce-8265-5f6fd4d628bb
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: Preço Particular (R$)
 
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
+		annotation SummarizationSetBy = User
 
 	column Status
 		dataType: string
@@ -99,7 +98,7 @@ table d_procedimento
 				let
 				    Fonte = Csv.Document(File.Contents(PastaDados & "d_procedimento.csv"),[Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
-				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"ID Procedimento", Int64.Type}, {"Procedimento", type text}, {"Código Interno", type text}, {"Setor", type text}, {"Material Biológico", type text}, {"Jejum", type text}, {"Prazo (dias úteis)", Int64.Type}, {"Realização", type text}, {"Complexidade", type text}, {"Preço Particular (R$)", type number}, {"Status", type text}}, "pt-BR")
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"ID Procedimento", Int64.Type}, {"Procedimento", type text}, {"Código Interno", type text}, {"Setor", type text}, {"Material Biológico", type text}, {"Jejum", type text}, {"Prazo (dias úteis)", Int64.Type}, {"Realização", type text}, {"Complexidade", type text}, {"Preço Particular (R$)", Currency.Type}, {"Status", type text}}, "pt-BR")
 				in
 				    #"Tipo Alterado"
 
